@@ -1,0 +1,8 @@
+{
+  "scope": "WASM 实例状态快照器，在实例未陷阱且快照字节预算充足时序列化页数、全局变量数与剩余燃料。",
+  "domain": "实例陷阱状态、页数 0..4、全局数与快照预算共 48 组快照生成校验。",
+  "mutant": [
+    "    if total_bytes > max_snapshot_bytes {",
+    "    if total_bytes >= max_snapshot_bytes {"
+  ]
+}
