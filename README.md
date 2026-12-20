@@ -1,6 +1,6 @@
 # k-wasm-snapshot
 
-K1059 · 实例状态保存 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1059 · 实例状态保存 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 WASM 实例状态快照器，在实例未陷阱且快照字节预算充足时序列化页数、全局变量数与剩余燃料。
 
@@ -11,7 +11,7 @@ WASM 实例状态快照器，在实例未陷阱且快照字节预算充足时序
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import wasm_snapshot;`：
 
 ```sh
-k add kense-labs/k-wasm-snapshot --version "^0.1.0"
+k add kense-labs/k-wasm-snapshot --version "^0.1.1"
 k lock
 k audit
 ```
