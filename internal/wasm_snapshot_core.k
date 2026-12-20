@@ -1,4 +1,4 @@
-namespace core;
+namespace wasm_snapshot_core;
 
 import std;
 

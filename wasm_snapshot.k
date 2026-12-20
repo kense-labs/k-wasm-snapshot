@@ -1,7 +1,7 @@
 namespace wasm_snapshot;
 
 import std;
-import .internal.core;
+import .internal.wasm_snapshot_core;
 
 struct InstanceState {
     trapped:   bool = false,
@@ -27,7 +27,7 @@ fn snapshot_instance(st: const InstanceState&, max_snapshot_bytes: i64) -> Snaps
     if st.trapped || st.pages < 0 || st.globals < 0 || st.fuel_left < 0 || max_snapshot_bytes <= 0 {
         return SnapshotMeta { ok: false, rc: 1, .. };
     }
-    let total_bytes = core::snapshot_size(st.pages, st.globals);
+    let total_bytes = wasm_snapshot_core::snapshot_size(st.pages, st.globals);
     if total_bytes > max_snapshot_bytes {
         return SnapshotMeta { ok: false, rc: 2, .. };
     }
