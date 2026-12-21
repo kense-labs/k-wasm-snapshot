@@ -17,13 +17,13 @@ struct SnapshotMeta {
     checksum: i64  = 0,
 }
 
-fn snapshot_diagnostic(rc: i64) -> const u8[:] {
+inline fn snapshot_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "cannot snapshot trapped or invalid instance"; }
     return "snapshot exceeds byte budget";
 }
 
-fn snapshot_instance(st: const InstanceState&, max_snapshot_bytes: i64) -> SnapshotMeta {
+inline fn snapshot_instance(st: const InstanceState&, max_snapshot_bytes: i64) -> SnapshotMeta {
     if st.trapped || st.pages < 0 || st.globals < 0 || st.fuel_left < 0 || max_snapshot_bytes <= 0 {
         return SnapshotMeta { ok: false, rc: 1, .. };
     }
